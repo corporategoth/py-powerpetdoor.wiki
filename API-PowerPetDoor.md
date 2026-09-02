@@ -30,6 +30,19 @@ async def main():
     await door.disconnect()
 ```
 
+### powerpetdoor.door.REFRESH_STEP_SETTINGS *: Final* *= 'settings'*
+
+The step of [`PowerPetDoor.refresh()`](#powerpetdoor.door.PowerPetDoor.refresh) that reads `GET_SETTINGS` and
+`GET_NOTIFICATIONS`. Named because it is the one a consumer usually
+cares about: it carries the power flag, the sensor enables and the hold
+time, so a consumer serving a stale copy of it misreports the door.
+
+### powerpetdoor.door.REFRESH_STEPS *: Final* *= ('status', 'settings', 'battery', 'stats', 'hardware_info')*
+
+Every step [`PowerPetDoor.refresh()`](#powerpetdoor.door.PowerPetDoor.refresh) runs, in the order it gathers
+them, and the vocabulary its return value is drawn from. Exported so a
+caller can test for a step by name instead of spelling the string.
+
 ### *class* powerpetdoor.door.DoorStatus(\*values)
 
 Bases: [`Enum`](https://docs.python.org/3/library/enum.html#enum.Enum)
@@ -56,6 +69,12 @@ first of the three closing states a real door reports.
 #### CLOSING_TOP_OPEN *= 'DOOR_CLOSING_TOP_OPEN'*
 
 #### CLOSING_MID_OPEN *= 'DOOR_CLOSING_MID_OPEN'*
+
+#### POWEROFF *= 'DOOR_POWEROFF'*
+
+The unit is switched off - what the door answers while
+`power_state` is false. The flap is down and the motor will not
+run, so this counts as closed.
 
 #### UNKNOWN *= 'UNKNOWN'*
 
@@ -903,8 +922,18 @@ properties whose refresh failed keep their previous cached value.
 
 * **Parameters:**
   **timeout** ([*float*](https://docs.python.org/3/library/functions.html#float) *|* *None*) -- Seconds to wait for each response. Defaults to default_timeout.
+* **Returns:**
+  The names of the steps that did not land, drawn from
+  [`REFRESH_STEPS`](#powerpetdoor.door.REFRESH_STEPS) and in that order. Empty when the whole
+  cache is current, which is the only way a caller can know.
+
+  Not every step is equally load-bearing, which is why this
+  names them rather than returning a bool: `hardware_info` is
+  static and a dropped read of it costs nothing, while
+  `settings` carries the power flag that decides whether a
+  consumer shows the door as working at all.
 * **Return type:**
-  None
+  [list](https://docs.python.org/3/library/stdtypes.html#list)[[str](https://docs.python.org/3/library/stdtypes.html#str)]
 
 #### *async* refresh_status(, timeout=None)
 
@@ -924,8 +953,15 @@ step; settings whose refresh failed keep their cached value.
 
 * **Parameters:**
   **timeout** ([*float*](https://docs.python.org/3/library/functions.html#float) *|* *None*) -- Seconds to wait for each response. Defaults to default_timeout.
+* **Returns:**
+  The names of the commands that did not land - empty when both
+  did. `GET_SETTINGS` and `GET_NOTIFICATIONS` are separate
+  commands and fail separately, so the two are named rather than
+  collapsed: losing the first leaves the power flag and the
+  sensor enables stale, losing the second leaves only the five
+  notification toggles stale.
 * **Return type:**
-  None
+  [list](https://docs.python.org/3/library/stdtypes.html#list)[[str](https://docs.python.org/3/library/stdtypes.html#str)]
 
 #### *async* refresh_battery(, timeout=None)
 

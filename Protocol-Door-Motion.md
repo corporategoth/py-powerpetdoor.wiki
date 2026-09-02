@@ -38,7 +38,7 @@ Tags: `write`, `door-motion`
 | `success` | `"true"` \| `"false"` | yes | A string, not a boolean. Never read `"true"` as "the value took" - several commands are accepted and ignored. Read it back. |
 | `dir` | `"d2p"` | — | Door to phone; the only direction a reply travels. |
 | `msgID` | string | — | The `msgId` from the request, echoed back - note the capital D. Absent on an unsolicited push. |
-| `door_status` | `"DOOR_CLOSED"` \| `"DOOR_CLOSING"` \| `"DOOR_CLOSING_MID_OPEN"` \| `"DOOR_CLOSING_TOP_OPEN"` \| `"DOOR_HOLDING"` \| `"DOOR_IDLE"` \| `"DOOR_KEEPUP"` \| `"DOOR_RISING"` \| `"DOOR_SLOWING"` | — | How far through its travel the flap is. Arrives both as a reply and **unsolicited**, with no `msgID`; route both to one handler. |
+| `door_status` | `"DOOR_CLOSED"` \| `"DOOR_CLOSING"` \| `"DOOR_CLOSING_MID_OPEN"` \| `"DOOR_CLOSING_TOP_OPEN"` \| `"DOOR_HOLDING"` \| `"DOOR_IDLE"` \| `"DOOR_KEEPUP"` \| `"DOOR_POWEROFF"` \| `"DOOR_RISING"` \| `"DOOR_SLOWING"` | — | How far through its travel the flap is. Arrives both as a reply and **unsolicited**, with no `msgID`; route both to one handler. |
 
 ```json
 {
@@ -82,7 +82,7 @@ Tags: `write`, `door-motion`
 | `success` | `"true"` \| `"false"` | yes | A string, not a boolean. Never read `"true"` as "the value took" - several commands are accepted and ignored. Read it back. |
 | `dir` | `"d2p"` | — | Door to phone; the only direction a reply travels. |
 | `msgID` | string | — | The `msgId` from the request, echoed back - note the capital D. Absent on an unsolicited push. |
-| `door_status` | `"DOOR_CLOSED"` \| `"DOOR_CLOSING"` \| `"DOOR_CLOSING_MID_OPEN"` \| `"DOOR_CLOSING_TOP_OPEN"` \| `"DOOR_HOLDING"` \| `"DOOR_IDLE"` \| `"DOOR_KEEPUP"` \| `"DOOR_RISING"` \| `"DOOR_SLOWING"` | — | How far through its travel the flap is. Arrives both as a reply and **unsolicited**, with no `msgID`; route both to one handler. |
+| `door_status` | `"DOOR_CLOSED"` \| `"DOOR_CLOSING"` \| `"DOOR_CLOSING_MID_OPEN"` \| `"DOOR_CLOSING_TOP_OPEN"` \| `"DOOR_HOLDING"` \| `"DOOR_IDLE"` \| `"DOOR_KEEPUP"` \| `"DOOR_POWEROFF"` \| `"DOOR_RISING"` \| `"DOOR_SLOWING"` | — | How far through its travel the flap is. Arrives both as a reply and **unsolicited**, with no `msgID`; route both to one handler. |
 
 ```json
 {
@@ -125,7 +125,7 @@ Tags: `write`, `door-motion`
 | `success` | `"true"` \| `"false"` | yes | A string, not a boolean. Never read `"true"` as "the value took" - several commands are accepted and ignored. Read it back. |
 | `dir` | `"d2p"` | — | Door to phone; the only direction a reply travels. |
 | `msgID` | string | — | The `msgId` from the request, echoed back - note the capital D. Absent on an unsolicited push. |
-| `door_status` | `"DOOR_CLOSED"` \| `"DOOR_CLOSING"` \| `"DOOR_CLOSING_MID_OPEN"` \| `"DOOR_CLOSING_TOP_OPEN"` \| `"DOOR_HOLDING"` \| `"DOOR_IDLE"` \| `"DOOR_KEEPUP"` \| `"DOOR_RISING"` \| `"DOOR_SLOWING"` | — | How far through its travel the flap is. Arrives both as a reply and **unsolicited**, with no `msgID`; route both to one handler. |
+| `door_status` | `"DOOR_CLOSED"` \| `"DOOR_CLOSING"` \| `"DOOR_CLOSING_MID_OPEN"` \| `"DOOR_CLOSING_TOP_OPEN"` \| `"DOOR_HOLDING"` \| `"DOOR_IDLE"` \| `"DOOR_KEEPUP"` \| `"DOOR_POWEROFF"` \| `"DOOR_RISING"` \| `"DOOR_SLOWING"` | — | How far through its travel the flap is. Arrives both as a reply and **unsolicited**, with no `msgID`; route both to one handler. |
 
 ```json
 {
@@ -145,6 +145,6 @@ The door reports its own movement as it happens, without being asked - so a clie
 | Field | Type | Required | Description |
 | --- | --- | --- | --- |
 | `CMD` | `"DOOR_STATUS"` | — | Always DOOR_STATUS for an unsolicited push. |
-| `door_status` | `"DOOR_CLOSED"` \| `"DOOR_CLOSING"` \| `"DOOR_CLOSING_MID_OPEN"` \| `"DOOR_CLOSING_TOP_OPEN"` \| `"DOOR_HOLDING"` \| `"DOOR_IDLE"` \| `"DOOR_KEEPUP"` \| `"DOOR_RISING"` \| `"DOOR_SLOWING"` | — | How far through its travel the flap is. |
+| `door_status` | `"DOOR_CLOSED"` \| `"DOOR_CLOSING"` \| `"DOOR_CLOSING_MID_OPEN"` \| `"DOOR_CLOSING_TOP_OPEN"` \| `"DOOR_HOLDING"` \| `"DOOR_IDLE"` \| `"DOOR_KEEPUP"` \| `"DOOR_POWEROFF"` \| `"DOOR_RISING"` \| `"DOOR_SLOWING"` | — | How far through its travel the flap is. |
 | `success` | `"true"` \| `"false"` | — | A string, not a boolean. Never read `"true"` as "the value took" - several commands are accepted and ignored. Read it back. |
 | `dir` | `"d2p"` | — |  |
